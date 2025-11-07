@@ -1,0 +1,4 @@
+/* Minimal extras beyond Tailwind */
+:focus-visible { outline: 3px solid #4f46e5; outline-offset: 2px; }
+.card { transition: transform 120ms ease; }
+.card:focus-within, .card:hover { transform: translateY(-2px); }

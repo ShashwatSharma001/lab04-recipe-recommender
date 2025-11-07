@@ -1,0 +1,16 @@
+{
+"name": "lab4-recipe-recommender",
+"version": "1.0.0",
+"description": "CSCI 3172 Lab 4 – Recipe Recommender (HTML/CSS/JS + Netlify Functions)",
+"type": "module",
+"scripts": {
+"dev": "netlify dev",
+"test": "jest --passWithNoTests",
+"test:watch": "jest --watchAll"
+},
+"devDependencies": {
+"jest": "^29.7.0",
+"whatwg-fetch": "^3.6.20"
+},
+"dependencies": {}
+}

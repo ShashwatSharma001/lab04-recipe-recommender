@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recipe Recommender – Lab 4</title>
+<!-- Tailwind Play CDN for rapid styling -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+<header class="max-w-5xl mx-auto p-6">
+<h1 class="text-3xl font-bold">Recipe Recommender</h1>
+<p class="mt-1 text-sm text-slate-600">Enter ingredients you have (comma-separated), choose diet filters, and discover meals.</p>
+</header>
+
+
+<main class="max-w-5xl mx-auto p-6">
+<form id="search-form" class="bg-white rounded-2xl shadow p-4 space-y-4" aria-describedby="hint">
+<div>
+<label for="ingredients" class="block font-medium">Ingredients <span class="sr-only">(comma separated)</span></label>
+<input id="ingredients" name="ingredients" class="mt-1 w-full rounded-xl border px-3 py-2" placeholder="e.g., chicken, rice, onion" required aria-required="true" />
+<p id="hint" class="mt-1 text-xs text-slate-500">Tip: Use commas to separate ingredients. At least one is required.</p>
+</div>
+
+
+<fieldset class="space-y-2">
+<legend class="font-medium">Dietary preferences (basic)</legend>
+<div class="flex gap-6 flex-wrap">
+<label class="inline-flex items-center gap-2">
+<input type="checkbox" name="diet" value="vegetarian" /> Vegetarian
+</label>
+<label class="inline-flex items-center gap-2">
+<input type="checkbox" name="diet" value="vegan" /> Vegan
+</label>
+<label class="inline-flex items-center gap-2">
+<input type="checkbox" name="diet" value="gluten-free" /> Gluten‑free
+</label>
+</div>
+</fieldset>
+
+
+<div class="flex items-center gap-3">
+<button class="bg-indigo-600 text-white rounded-xl px-4 py-2 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400" type="submit">Find recipes</button>
+<button id="clear" class="rounded-xl px-3 py-2 border" type="button">Clear</button>
+</div>
+
+
+<div role="status" aria-live="polite" id="status" class="text-sm text-slate-600"></div>
+</form>
+
+
+<section class="mt-6" aria-label="Results">
+<ul id="results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></ul>
+</section>
+</main>
+
+
+<footer class="max-w-5xl mx-auto p-6 text-xs text-slate-500">
+<p>Data from <a class="underline" href="https://www.themealdb.com/api.php" target="_blank" rel="noreferrer noopener">TheMealDB</a>. No account required.</p>
+</footer>
+
+
+<script type="module" src="/src/utils.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
